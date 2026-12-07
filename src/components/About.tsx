@@ -11,7 +11,7 @@ export default function About() {
   const glance = [
     { k: "Role", v: `${person.current.title}, ${person.current.company}` },
     { k: "Experience", v: `${total} across ${experience.length} roles, React since 2021` },
-    { k: "Clients", v: "PepsiCo, Wolters Kluwer" },
+    { k: "Client work", v: "Global enterprises (names under confidentiality)" },
     { k: "Core stack", v: "React, TypeScript, Node.js, Express, REST, MongoDB" },
     { k: "Education", v: `${education.degree}, ${education.short}, GPA ${education.gpa}` },
     { k: "Location", v: person.location },
@@ -31,8 +31,9 @@ export default function About() {
           <p className="about__body">
             I started shipping React in 2021 as the only frontend engineer at Trakiot, then worked on
             legal-service flows at Vakilsearch while finishing a CSE degree at SRM with a 9.5 GPA. Since
-            2024 I've been at Tiger Analytics, where I've shipped two platforms for PepsiCo and now own
-            the frontend architecture of two Wolters Kluwer applications.
+            2024 I've been at Tiger Analytics, shipping platforms for global enterprise clients and owning
+            the frontend architecture of two customer-facing applications. On my own time I build systems
+            end to end, from an order matching engine to Expensly, a live budgeting app.
           </p>
         </div>
 

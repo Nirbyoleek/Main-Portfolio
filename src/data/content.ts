@@ -43,7 +43,8 @@ export interface Role {
   start: string;
   /** YYYY-MM, or null while current */
   end: string | null;
-  clients?: string[];
+  /** A line under the role, e.g. a confidentiality note. */
+  note?: string;
   tech: string[];
   points: string[];
 }
@@ -118,7 +119,7 @@ export const person: Person = {
 export const stats: Stat[] = [
   { value: "3+", label: "years building production apps" },
   { value: "2", label: "global enterprise clients" },
-  { value: "−40%", label: "document retrieval time at PepsiCo" },
+  { value: "20k/s", label: "orders through my matching engine" },
   { value: "9.5", label: "GPA, B.Tech CSE" },
 ];
 
@@ -126,7 +127,7 @@ export const stats: Stat[] = [
 export const strengths: Strength[] = [
   {
     title: "Frontend architecture",
-    body: "I own the frontend architecture and API contracts for two Wolters Kluwer applications, and built the shared component and API-hook library that raised team delivery speed about 20%.",
+    body: "I own the frontend architecture and API contracts for two customer-facing client applications, and built the shared component and API-hook library that raised team delivery speed about 20%.",
   },
   {
     title: "APIs, auth and data",
@@ -134,7 +135,7 @@ export const strengths: Strength[] = [
   },
   {
     title: "Performance and accessibility",
-    body: "Route-level code splitting, memoised lists and image work made PepsiCo screens 30% faster. At Vakilsearch I rebuilt form validation, focus order and keyboard navigation.",
+    body: "Route-level code splitting, memoised lists and image work made client screens 30% faster. At Vakilsearch I rebuilt form validation, focus order and keyboard navigation.",
   },
 ];
 
@@ -149,8 +150,8 @@ export const layers: Layer[] = [
 
 // Measured outcomes. `after` is the new value as a % of the old one.
 export const impact: Impact[] = [
-  { metric: "Document retrieval time", change: "−40%", after: 60, where: "PepsiCo Knowledge Management System", how: "Full-text search and metadata tagging" },
-  { metric: "Page load time", change: "−30%", after: 70, where: "PepsiCo Support Load Portal", how: "Batched and de-duplicated API calls" },
+  { metric: "Document retrieval time", change: "−40%", after: 60, where: "Internal knowledge platform (client work)", how: "Full-text search and metadata tagging" },
+  { metric: "Page load time", change: "−30%", after: 70, where: "Shipment-tracking portal (client work)", how: "Batched and de-duplicated API calls" },
   { metric: "API p95 response time", change: "−25%", after: 75, where: "Tiger Analytics client platforms", how: "Compound indexes, query tuning, leaner payloads" },
   { metric: "Team delivery speed", change: "+20%", after: 120, where: "Tiger Analytics team", how: "Shared component and API-hook library" },
 ];
@@ -163,15 +164,15 @@ export const experience: Role[] = [
     place: "Chennai",
     start: "2024-08",
     end: null,
-    clients: ["Wolters Kluwer", "PepsiCo"],
+    note: "Client work for global enterprises; names and details withheld under confidentiality.",
     tech: ["React", "TypeScript", "Node.js", "Express", "JWT", "RBAC"],
     points: [
-      "Building two customer-facing applications for Wolters Kluwer in React, TypeScript and Node/Express, owning frontend architecture and API contracts from design through release.",
-      "Shipped the PepsiCo Knowledge Management System for global teams; full-text search and metadata tagging cut document retrieval time 40%.",
-      "Built shipment tracking for the PepsiCo Support Load Portal with real-time status, filtering and role-based dashboards; batching API calls cut page load ~30%.",
-      "Cut API p95 response times 25% with compound indexing, query tuning and returning only the fields the client renders.",
-      "Replaced ad-hoc permission checks with one shared authorisation layer, JWT with refresh-token rotation and RBAC, adopted across both platforms.",
-      "Raised frontend performance 30% and team delivery speed ~20% with code splitting, memoised rendering and a shared component and API-hook library.",
+      "Own the frontend architecture and API contracts for two customer-facing applications (React, TypeScript, Node/Express) for a global information-services client, from design through release.",
+      "Cut document retrieval time 40% for global teams by shipping an internal knowledge platform with full-text search and metadata tagging over operational, training and process documentation.",
+      "Reduced page load time ~30% on a real-time shipment-tracking portal by batching and de-duplicating API calls; built live status, advanced filtering and role-based dashboards.",
+      "Cut API p95 latency 25% through compound indexes, query tuning and returning only the fields the client renders.",
+      "Replaced ad-hoc permission checks with one shared authorisation layer (JWT, RBAC) across two platforms.",
+      "Improved frontend performance 30% with route-level code splitting, memoised list rendering and image optimisation; raised team delivery speed ~20% by extracting a shared component and API-hook library.",
     ],
   },
   {
@@ -182,8 +183,7 @@ export const experience: Role[] = [
     end: "2024-07",
     tech: ["React", "Node.js", "Express", "Postman"],
     points: [
-      "Built React dashboards over Node/Express APIs that automated client reporting previously assembled by hand.",
-      "Wrote the first reusable UI components and API hooks the team later adopted, and standardised API work with shared Postman environments and request tests.",
+      "Automated hand-built client reporting with React dashboards over Node/Express APIs; my reusable UI components and API hooks were adopted team-wide.",
     ],
   },
   {
@@ -194,7 +194,7 @@ export const experience: Role[] = [
     end: "2022-09",
     tech: ["React", "Forms", "Accessibility"],
     points: [
-      "Built responsive React components for legal-service workflows and reworked validation and accessibility (labels, focus order, keyboard navigation) to lift completion on multi-step forms.",
+      "Raised completion of multi-step legal-service forms by reworking validation and accessibility (labels, focus, keyboard).",
     ],
   },
   {
@@ -205,7 +205,7 @@ export const experience: Role[] = [
     end: "2022-01",
     tech: ["React", "Tailwind CSS", "Routing", "State"],
     points: [
-      "Sole frontend engineer on the flagship application; set the routing, state and API-integration conventions the team built on afterwards.",
+      "Sole frontend engineer on the flagship app; set the routing, state and API-integration conventions the team kept building on.",
     ],
   },
 ];
@@ -221,107 +221,61 @@ export const education = {
 // `mock` picks which interface the 3D viewer draws for the project.
 export const projects: Project[] = [
   {
-    id: "wk",
-    name: "Wolters Kluwer apps",
-    client: "Tiger Analytics",
-    type: "client",
-    status: "In progress",
-    mock: "wk",
-    role: "Frontend architecture and API contracts",
-    summary:
-      "Two customer-facing applications I'm building now. I own the frontend architecture and the API contracts between the React client and the Node/Express services, from design through release.",
-    highlights: ["Frontend architecture owned from design to release", "TypeScript on the client, Node/Express services"],
-    result: "2 apps, architecture owned",
-    stack: ["React", "TypeScript", "Node.js", "Express"],
-  },
-  {
-    id: "kms",
-    name: "PepsiCo Knowledge Management System",
-    client: "Tiger Analytics",
-    type: "client",
-    status: "Shipped",
-    mock: "kms",
-    role: "Built and shipped the platform",
-    summary:
-      "An internal platform that gathers operational, training and process documentation for PepsiCo's global teams in one place.",
-    highlights: ["Full-text search across all documentation", "Metadata tagging for training, ops and process docs"],
-    result: "40% faster document retrieval",
-    stack: ["React", "Node.js", "Express", "Full-text search"],
-    caseStudy: {
-      problem:
-        "PepsiCo's global teams kept their operational, training and process documentation in different places, so finding the right document took too long.",
-      built: [
-        "An internal platform that brings that documentation into one place for teams worldwide.",
-        "Full-text search across every document.",
-        "Metadata tagging by kind of document: training, operations and process.",
-      ],
-      results: [{ value: "−40%", label: "document retrieval time" }],
-    },
-  },
-  {
-    id: "slp",
-    name: "PepsiCo Support Load Portal",
-    client: "Tiger Analytics",
-    type: "client",
-    status: "Shipped",
-    mock: "slp",
-    role: "Shipment tracking and dashboards",
-    summary: "Shipment tracking with real-time status, advanced filtering and role-based dashboards.",
-    highlights: ["Batched and de-duplicated API calls", "Role-based dashboards on the shared auth layer"],
-    result: "~30% faster page loads",
-    stack: ["React", "Node.js", "Express", "RBAC"],
-    caseStudy: {
-      problem:
-        "PepsiCo's support teams needed one place to track shipments, with live status, filtering, and dashboards that fit each person's role.",
-      built: [
-        "Shipment tracking with real-time status updates.",
-        "Advanced filtering over the shipment list.",
-        "Dashboards that differ by role, built on a shared authorisation layer.",
-      ],
-      decisions: [
-        {
-          title: "Fewer, combined requests instead of a faster server",
-          body: "Pages were making many separate API calls, some of them duplicates. Batching the calls and removing the duplicates cut page load time by about 30%.",
-        },
-        {
-          title: "One authorisation layer, not checks scattered through the code",
-          body: "Ad-hoc permission checks were replaced with a single shared layer: JWT with refresh-token rotation plus role-based access control. Both PepsiCo platforms adopted it, so a permission rule is written once.",
-        },
-      ],
-      results: [{ value: "~30%", label: "faster page loads" }],
-    },
-  },
-  {
-    id: "chat",
-    name: "Chat App",
+    id: "expensly",
+    name: "Expensly",
     client: "Personal project",
     type: "personal",
     status: "Live",
-    mock: "chat",
-    role: "Solo, full stack",
-    summary: "Real-time messaging with private rooms, typing indicators and message persistence.",
-    highlights: ["JWT auth on sockets", "Per-socket rate limiting stops one client flooding a room"],
-    result: "Real-time, rate-limited sockets",
-    stack: ["Socket.io", "React", "Node.js", "MongoDB"],
-    link: "https://chat-app-ymju.onrender.com",
+    mock: "expensly",
+    role: "Solo: product, design, full stack, AI and release pipeline",
+    summary:
+      "A budgeting app built for how India pays: UPI, cards, CRED and bank SMS. Import a statement and it sorts every rupee, tells you what is safe to spend today, and warns you before you run out. Installable on iPhone, Android and desktop.",
+    highlights: [
+      "Statements (PDF, even password-protected, or CSV) are parsed in the browser and never reach the server",
+      "A 9-layer categoriser knows 230+ Indian brands and learns from every correction",
+      "Ask AI: streaming answers from your own data, with failover across 5 providers",
+    ],
+    result: "Live, 315 tests, gated releases",
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "Postgres", "Vercel"],
+    link: "https://expensly-tracker.vercel.app",
+    repo: "https://github.com/Nirbyoleek/Expensly-Budget-Tracker",
     caseStudy: {
       problem:
-        "A real-time chat has to stay fair: one misbehaving client sending a flood of events shouldn't slow a room down for everyone else.",
+        "Most budget apps were built for another country. They want a bank login, they can't read a narration like UPI/DR/527412/ZOMATO/YESB, and they count a credit-card bill as spending twice. Expensly starts from one question you can act on every day: how much can I safely spend today?",
       built: [
-        "Real-time messaging over Socket.io with private rooms and typing indicators.",
-        "Messages stored in MongoDB, so conversations persist.",
+        "A Next.js 15 app (Server Components for reads, Server Actions for writes) on Supabase Postgres in the Mumbai region, deployed on Vercel.",
+        "Import from bank and card statements, pasted bank SMS (or an iPhone Shortcut that forwards them), or a typed list like “chai 20, auto 60, rent 12k”.",
+        "A daily safe-to-spend figure from budgets, what's already spent and bills still to come, plus budgets with a pace marker, a money health score, recurring-bill detection and savings goals.",
+        "An installable app with an offline queue for quick adds, and reminders through Web Push that carry nothing personal.",
       ],
       decisions: [
         {
-          title: "Authenticate the socket, not just the page",
-          body: "Socket connections carry a JWT, so every connection belongs to a signed-in user, not just the page that opened it.",
+          title: "Parse on the device, store on the server",
+          body: "Statements, and the passwords of protected PDFs, never leave the browser: pdf.js and a column-aware table reader turn them into rows, every row is checked against the running balance, and the person approves a preview before anything is saved.",
         },
         {
-          title: "Rate-limit each socket",
-          body: "Every connection has its own limit, so a single client flooding events is throttled on its own and the rest of the room is unaffected.",
+          title: "The database is the security boundary",
+          body: "Every user-owned table has row-level security keyed on the signed-in user, so a bug in a query can't leak someone else's rows. Every write is validated with zod, and AI quotas are enforced inside Postgres so they can't be bypassed from the browser.",
+        },
+        {
+          title: "Rules first, AI last",
+          body: "The categoriser runs nine layers in order (your own rules, transfers and card bills, statement structure, memory by UPI ID, 230+ brands and more) and stops at the first match. Only rows below 0.7 confidence go to AI, which is sent the business name alone and whose answers are cached across users.",
+        },
+        {
+          title: "Money as integers, duplicates impossible",
+          body: "Amounts are stored as integer paise and dates in Asia/Kolkata. Each row gets a hash of date, amount and merchant, and inserts are upserts on that hash, so re-importing an overlapping statement adds only the new rows.",
+        },
+        {
+          title: "Releases that can't break the live site",
+          body: "Every merge is typechecked, unit-tested and built, deployed without traffic, and must pass a Playwright journey (sign up, import, budget, export, delete) before it is promoted. A daily smoke test checks the live site.",
         },
       ],
-      results: [{ value: "Live", label: "public demo" }],
+      results: [
+        { value: "230+", label: "Indian brands recognised" },
+        { value: "9", label: "categoriser layers before AI" },
+        { value: "5", label: "AI providers with failover" },
+        { value: "315", label: "unit tests, plus an end-to-end journey" },
+      ],
     },
   },
   {
@@ -392,9 +346,9 @@ export const projects: Project[] = [
 // `tone` picks the cap colour, `used` is shown when the key is pressed.
 export const skills: Skill[] = [
   { label: "JavaScript", w: 1.5, tone: "ink", used: "Every role and project since 2021." },
-  { label: "TypeScript", w: 1.5, tone: "cobalt", used: "Both Wolters Kluwer applications and my order matching engine." },
+  { label: "TypeScript", w: 1.5, tone: "cobalt", used: "My client applications, the order matching engine and Expensly." },
   { label: "React", w: 1, tone: "cobalt", used: "Every role: Trakiot, Vakilsearch and Tiger Analytics." },
-  { label: "Next.js", w: 1, tone: "paper", used: "Server-rendered side builds and dashboards." },
+  { label: "Next.js", w: 1, tone: "paper", used: "Expensly: App Router, Server Components and Server Actions." },
   { label: "HTML", w: 1, tone: "paper", used: "Semantic, accessible markup: labels, focus order, landmarks." },
   { label: "CSS", w: 1, tone: "paper", used: "Responsive layouts, design tokens, motion." },
 
@@ -407,13 +361,13 @@ export const skills: Skill[] = [
 
   { label: "Node.js", w: 1.25, tone: "ink", used: "APIs for every client platform at Tiger Analytics." },
   { label: "Express", w: 1.25, tone: "paper", used: "REST services, middleware and centralised error handling." },
-  { label: "REST APIs", w: 1.5, tone: "paper", used: "API design and contracts I own for Wolters Kluwer." },
-  { label: "JWT + RBAC", w: 1.75, tone: "cobalt", used: "The shared auth layer adopted across both PepsiCo platforms." },
-  { label: "Socket.io", w: 1.25, tone: "paper", used: "Real-time rooms and typing indicators in Chat App." },
+  { label: "REST APIs", w: 1.5, tone: "paper", used: "API design and contracts I own for client applications." },
+  { label: "JWT + RBAC", w: 1.75, tone: "cobalt", used: "The shared auth layer adopted across two client platforms." },
+  { label: "WebSockets", w: 1.5, tone: "paper", used: "The matching engine streams orders and market data over WebSockets." },
 
   { label: "MongoDB", w: 1.5, tone: "paper", used: "Mongoose models, indexes and queries." },
-  { label: "SQL", w: 1, tone: "paper", used: "Relational data and reporting queries." },
-  { label: "Jest", w: 1, tone: "paper", used: "Tests for shared components and API hooks." },
+  { label: "Postgres", w: 1.25, tone: "paper", used: "Expensly: Supabase Postgres with row-level security on every table." },
+  { label: "Playwright", w: 1.5, tone: "paper", used: "Expensly releases must pass an end-to-end journey before going live." },
   { label: "Postman", w: 1.25, tone: "paper", used: "Shared environments and request tests for the whole team." },
   { label: "Git", w: 1, tone: "ink", used: "Daily. Reviews, branches, clean history." },
   { label: "Vercel", w: 1.25, tone: "paper", used: "Deploys alongside Netlify and Render." },
@@ -451,6 +405,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "JWT auth and RBAC", where: ["Tiger Analytics", "Projects"] },
       { name: "MongoDB (Mongoose)", where: ["Projects"] },
       { name: "Socket.io and WebSockets", where: ["Projects"] },
+      { name: "PostgreSQL (Supabase)", where: ["Projects"] },
     ],
   },
   {
@@ -459,6 +414,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Git and GitHub", where: ["Tiger Analytics", "Vakilsearch", "Trakiot", "Projects"] },
       { name: "Postman", where: ["Tiger Analytics"] },
       { name: "Jest and Vitest", where: ["Projects"] },
+      { name: "Playwright", where: ["Projects"] },
       { name: "ESLint and Prettier", where: [] },
       { name: "Vercel, Netlify, Render", where: ["Projects"] },
     ],

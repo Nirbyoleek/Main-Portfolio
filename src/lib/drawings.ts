@@ -309,102 +309,53 @@ function browserChrome(ctx: Ctx, title: string) {
 }
 
 const projectMocks: Record<string, (ctx: Ctx) => void> = {
-  wk(ctx) {
-    browserChrome(ctx, "app.client / workspace");
-    // Two app panes side by side, tied by an API contract.
-    fillRR(ctx, 40, 100, 440, 560, 22, C.paper);
-    fillRR(ctx, 544, 100, 440, 560, 22, C.paper);
-    text(ctx, "App 1", 70, 150, 34, C.ink, 800, 125);
-    text(ctx, "App 2", 574, 150, 34, C.ink, 800, 125);
-    for (let i = 0; i < 4; i++) {
-      fillRR(ctx, 70, 190 + i * 100, 380, 76, 16, C.paperHi);
-      bar(ctx, 96, 214 + i * 100, 180 - i * 20, 14, C.ink);
-      bar(ctx, 96, 240 + i * 100, 260, 10, C.mist);
-      fillRR(ctx, 574, 190 + i * 100, 380, 76, 16, i === 1 ? C.cobalt : C.paperHi);
-      bar(ctx, 600, 214 + i * 100, 200, 14, i === 1 ? C.paperHi : C.ink);
-      bar(ctx, 600, 240 + i * 100, 240, 10, i === 1 ? C.cobaltSoft : C.mist);
-    }
-    fillRR(ctx, 412, 600, 200, 56, 28, C.yellow);
-    text(ctx, "API contract", 512, 636, 22, C.ink, 700, 100, "center");
-  },
-  kms(ctx) {
-    browserChrome(ctx, "knowledge / search");
-    fillRR(ctx, 40, 96, 944, 84, 42, C.paper);
-    text(ctx, "forklift safety training", 90, 150, 32, C.ink, 600);
-    fillRR(ctx, 850, 108, 120, 60, 30, C.cobalt);
-    // tag chips
-    ["Training", "Ops", "EMEA", "v3"].forEach((t, i) => {
-      fillRR(ctx, 40 + i * 150, 205, 136, 44, 22, i === 0 ? C.ink : C.paper);
-      text(ctx, t, 108 + i * 150, 235, 20, i === 0 ? C.paperHi : C.ink, 600, 100, "center");
-    });
-    for (let i = 0; i < 4; i++) {
-      const y = 280 + i * 100;
-      fillRR(ctx, 40, y, 944, 84, 18, i === 0 ? "#FFF3CF" : C.paperHi);
-      strokeRR(ctx, 40, y, 944, 84, 18, C.mist, 2);
-      fillRR(ctx, 64, y + 18, 48, 48, 10, i === 0 ? C.yellow : C.paper);
-      bar(ctx, 136, y + 24, 360 - i * 30, 16, C.ink);
-      bar(ctx, 136, y + 52, 560, 10, C.mist);
-    }
-    text(ctx, "−40% retrieval time", 984, 700, 26, C.cobalt, 800, 112, "right");
-  },
-  slp(ctx) {
-    browserChrome(ctx, "support-load / shipments");
-    // KPI row
-    ["In transit", "Delayed", "Delivered"].forEach((t, i) => {
-      fillRR(ctx, 40 + i * 320, 96, 296, 120, 20, i === 1 ? C.ink : C.paper);
-      text(ctx, t, 66 + i * 320, 136, 22, i === 1 ? C.mist : C.inkSoft, 600);
-      text(ctx, ["1,284", "37", "9,602"][i], 66 + i * 320, 192, 48, i === 1 ? C.yellow : C.ink, 800, 112);
-    });
-    // Route map line
-    fillRR(ctx, 40, 240, 944, 200, 20, C.paper);
-    ctx.strokeStyle = C.cobalt;
-    ctx.lineWidth = 6;
-    ctx.setLineDash([16, 12]);
+  expensly(ctx) {
+    browserChrome(ctx, "expensly / home");
+    // Safe-to-spend gauge
+    fillRR(ctx, 40, 96, 440, 380, 26, C.ink);
+    text(ctx, "Safe to spend today", 76, 146, 22, C.mist, 600);
+    ctx.lineCap = "round";
+    ctx.lineWidth = 26;
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
     ctx.beginPath();
-    ctx.moveTo(100, 400);
-    ctx.bezierCurveTo(300, 260, 520, 420, 700, 300);
-    ctx.lineTo(920, 280);
+    ctx.arc(260, 330, 130, Math.PI, 2 * Math.PI);
     ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.strokeStyle = C.yellow;
+    ctx.beginPath();
+    ctx.arc(260, 330, 130, Math.PI, Math.PI * 1.62);
+    ctx.stroke();
+    text(ctx, "₹1,240", 260, 318, 64, C.paperHi, 800, 112, "center");
+    text(ctx, "per day · 19 days left", 260, 360, 20, C.mist, 600, 100, "center");
+    fillRR(ctx, 76, 404, 368, 44, 22, "rgba(255,255,255,0.08)");
+    text(ctx, "3 bills due this month", 260, 433, 19, C.paperHi, 600, 100, "center");
+    // Budgets with a pace marker
+    text(ctx, "Budgets", 520, 140, 26, C.ink, 800, 112);
     [
-      [100, 400],
-      [700, 300],
-      [920, 280],
-    ].forEach(([x, y], i) => fillRR(ctx, x - 14, y - 14, 28, 28, 14, i === 1 ? C.yellow : C.cobalt));
-    // table rows
-    for (let i = 0; i < 3; i++) {
-      const y = 465 + i * 74;
-      fillRR(ctx, 40, y, 944, 60, 14, C.paperHi);
-      strokeRR(ctx, 40, y, 944, 60, 14, C.mist, 2);
-      bar(ctx, 64, y + 23, 160, 14, C.ink);
-      bar(ctx, 280, y + 23, 260, 12, C.mist);
-      fillRR(ctx, 820, y + 14, 130, 32, 16, [C.green, C.red, C.cobalt][i]);
-    }
-  },
-  chat(ctx) {
-    browserChrome(ctx, "chat / #frontend");
-    fillRR(ctx, 40, 96, 250, 584, 20, C.ink);
-    ["# general", "# frontend", "# random", "@ priya"].forEach((t, i) => {
-      if (i === 1) fillRR(ctx, 56, 124 + i * 64, 218, 48, 12, C.cobalt);
-      text(ctx, t, 76, 156 + i * 64, 24, i === 1 ? C.paperHi : C.mist, 600);
+      ["Food & dining", 0.82, C.red],
+      ["Travel", 0.46, C.cobalt],
+      ["Shopping", 0.64, C.cobalt],
+      ["Bills", 0.38, C.green],
+    ].forEach(([label, v, col], i) => {
+      const y = 176 + i * 74;
+      text(ctx, label as string, 520, y, 20, C.ink, 600);
+      fillRR(ctx, 520, y + 14, 440, 18, 9, C.paper);
+      fillRR(ctx, 520, y + 14, 440 * (v as number), 18, 9, col as string);
+      fillRR(ctx, 520 + 440 * 0.6 - 2, y + 8, 4, 30, 2, C.ink);
     });
-    const msgs = [
-      { me: false, w: 360 },
-      { me: true, w: 300 },
-      { me: false, w: 440 },
-      { me: true, w: 220 },
-    ];
-    msgs.forEach((m, i) => {
-      const y = 120 + i * 112;
-      const x = m.me ? 960 - m.w : 320;
-      fillRR(ctx, x, y, m.w, 84, 26, m.me ? C.cobalt : C.paper);
-      bar(ctx, x + 28, y + 26, m.w * 0.7, 12, m.me ? C.paperHi : C.ink);
-      bar(ctx, x + 28, y + 50, m.w * 0.45, 12, m.me ? C.cobaltSoft : C.mist);
+    // Recent activity
+    fillRR(ctx, 40, 500, 944, 180, 22, C.paper);
+    [
+      ["Swiggy", "Food", "−₹340"],
+      ["Rapido", "Travel", "−₹86"],
+      ["Salary", "Income", "+₹82,000"],
+    ].forEach(([m, c, a2], i) => {
+      const y = 548 + i * 50;
+      fillRR(ctx, 64, y - 26, 36, 36, 10, i === 2 ? C.green : C.cobalt);
+      text(ctx, m, 120, y, 22, C.ink, 700);
+      text(ctx, c, 300, y, 20, C.inkSoft, 500);
+      text(ctx, a2, 960, y, 22, i === 2 ? C.green : C.ink, 700, 100, "right");
     });
-    text(ctx, "Priya is typing…", 320, 600, 22, C.inkSoft, 500);
-    fillRR(ctx, 320, 620, 640, 56, 28, C.paper);
   },
-  // Order book ladder, depth bars, tape and a latency readout.
   book(ctx) {
     browserChrome(ctx, "matching-engine / book");
     // Ladder
@@ -468,7 +419,7 @@ export const PROJECT_MOCKS = Object.keys(projectMocks);
 
 export function drawProject(mock: string): HTMLCanvasElement {
   const [c, ctx] = makeCanvas(PW, PH);
-  (projectMocks[mock] ?? projectMocks.wk)(ctx);
+  (projectMocks[mock] ?? projectMocks.book)(ctx);
   return c;
 }
 export const PROJECT_ASPECT = PW / PH;

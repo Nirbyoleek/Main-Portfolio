@@ -92,11 +92,7 @@ export default function Experience() {
                       {job.company}, {job.place}
                     </span>
                   </h3>
-                  {job.clients && (
-                    <p className="timeline__clients">
-                      Clients: <strong>{job.clients.join(", ")}</strong>
-                    </p>
-                  )}
+                  {job.note && <p className="timeline__clients">{job.note}</p>}
                   <ul className="timeline__points" id={`role-${i}`}>
                     {job.points.map((p, k) => (
                       <li key={p} className={k > 1 ? "is-extra" : ""}>

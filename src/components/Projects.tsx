@@ -5,6 +5,9 @@ import { useScene } from "../hooks";
 
 type Filter = "all" | "client" | "personal";
 
+// The client / personal filter only matters when both kinds are listed.
+const MIXED = new Set(projects.map((p) => p.type)).size > 1;
+
 const FILTERS: { id: Filter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "client", label: "Client" },
@@ -96,9 +99,11 @@ export default function Projects() {
         </h2>
         <div className="projects__side">
           <p className="projects__lead">
-            Three enterprise platforms I've built at Tiger Analytics and two systems I built on my own,
-            including an exchange-style matching engine. Spin the turntable or use the list.
+            Two systems I designed, built and run on my own: an exchange-style order matching engine and
+            Expensly, a live budgeting app. My client work is under confidentiality, so it's summarised in
+            Experience. Spin the turntable or use the list.
           </p>
+          {MIXED && (
           <div className="segmented" role="group" aria-label="Filter projects">
             {FILTERS.map((f) => (
               <button key={f.id} aria-pressed={filter === f.id} onClick={() => pickFilter(f.id)}>
@@ -107,6 +112,7 @@ export default function Projects() {
               </button>
             ))}
           </div>
+          )}
         </div>
       </div>
 

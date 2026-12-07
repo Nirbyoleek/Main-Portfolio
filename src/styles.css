@@ -2540,7 +2540,7 @@ html:has(dialog.case[open]) {
 }
 .case__results {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   border-radius: 20px;
   background: var(--night);
   color: var(--paper-hi);

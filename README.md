@@ -13,8 +13,8 @@ Free and open-source tools and assets only.
 | --- | --- |
 | Hero | Name, current role, headline stats and one-click resume. The layers of my work float in 3D: hover one to read it, drag to spin, scroll to snap them into one screen. |
 | About me | Story, an at-a-glance card for recruiters, three strengths backed by evidence, and measured results drawn as before/after bars. |
-| Experience | Timeline with computed durations and total experience, a career strip since 2021, clients and tech per role. |
-| Projects | A 3D turntable of project screens with filters (all, client, personal), my role, highlights, stack and live links. Four projects have a case study (problem, what I built, decisions, results) that opens in a dialog and can be linked to directly, e.g. `#case/matching-engine`. |
+| Experience | Timeline with computed durations and total experience, a career strip since 2021 and tech per role (client names withheld). |
+| Projects | A 3D turntable of project screens with filters (all, client, personal), my role, highlights, stack and live links. Both projects (the order matching engine and Expensly) have a case study (problem, what I built, decisions, results) that opens in a dialog and can be linked to directly, e.g. `#case/matching-engine`. |
 | Skills | A 3D keyboard where every keycap is a skill (type a letter to press it), plus a matrix of where each skill was used. |
 | Contact | Email with copy button, phone, LinkedIn, GitHub, resume and an EmailJS form. |
 | Anywhere | Press Ctrl+K (⌘K on Mac) for quick actions: resume, copy email, jump to a section. |
@@ -31,7 +31,7 @@ layouts reflow, and WebGL pixel ratio is capped on touch devices. Respects
   a lifted layer gets a sweep of light.
 - **Stage:** a spotlight follows the pointer across the hero, the grid floor
   runs toward you, the glow behind the stack breathes, and the name fades up
-  and away as you scroll. Two bands of tech and clients cross below the hero.
+  and away as you scroll. Two bands of tech and what I build cross below the hero.
 - **Page:** the hero intro is one staggered sequence; section titles open from
   condensed to full width; stats count up; result bars grow; the timeline draws
   as you scroll; project details slide in from the side you moved toward; the

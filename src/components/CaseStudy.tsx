@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { projects } from "../data/content";
 
 const PREFIX = "#case/";
@@ -85,7 +85,7 @@ export default function CaseStudy() {
             </button>
           </header>
 
-          <dl className="case__results">
+          <dl className="case__results" style={{ "--cols": c.results.length % 3 === 0 ? 3 : Math.min(c.results.length, 4) } as CSSProperties}>
             {c.results.map((r) => (
               <div key={r.label}>
                 <dt>{r.label}</dt>
