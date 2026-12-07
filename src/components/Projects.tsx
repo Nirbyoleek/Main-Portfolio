@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { projects } from "../data/content";
+import { caseHref } from "./CaseStudy";
 import { useScene } from "../hooks";
 
 type Filter = "all" | "client" | "personal";
@@ -142,6 +143,14 @@ export default function Projects() {
             ))}
           </ul>
           <div className="project__actions">
+            {p.caseStudy && (
+              <a className="btn btn--primary project__case" href={caseHref(p.id)}>
+                Read the case study
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-5-5l5 5-5 5" />
+                </svg>
+              </a>
+            )}
             {p.link || p.repo ? (
               <div className="project__links">
                 {p.link && (

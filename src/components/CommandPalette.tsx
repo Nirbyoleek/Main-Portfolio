@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
-import { person } from "../data/content";
+import { person, projects } from "../data/content";
+import { caseHref } from "./CaseStudy";
 
 // A ⌘K / Ctrl+K palette with the things a recruiter usually wants:
 // jump to a section, grab the resume, copy the email, open profiles.
@@ -25,6 +26,9 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
       { label: "Go to Projects", hint: "Section", run: () => go("#projects") },
       { label: "Go to Skills", hint: "Section", run: () => go("#skills") },
       { label: "Go to Contact", hint: "Section", run: () => go("#contact") },
+      ...projects
+        .filter((p) => p.caseStudy)
+        .map((p) => ({ label: `Case study: ${p.name}`, hint: "Write-up", run: () => openCase(p.id) })),
       { label: "Open LinkedIn", hint: "linkedin.com/in/nirbyoleek", run: () => window.open(person.links.linkedin, "_blank", "noopener") },
       { label: "Open GitHub", hint: "github.com/Nirbyoleek", run: () => window.open(person.links.github, "_blank", "noopener") },
     ],
@@ -35,6 +39,12 @@ export default function CommandPalette({ open, onClose }: { open: boolean; onClo
   function go(hash: string) {
     onClose();
     setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" }), 40);
+  }
+  function openCase(id: string) {
+    onClose();
+    setTimeout(() => {
+      window.location.hash = caseHref(id);
+    }, 40);
   }
   function downloadResume() {
     const a = document.createElement("a");

@@ -14,7 +14,7 @@ Free and open-source tools and assets only.
 | Hero | Name, current role, headline stats and one-click resume. The layers of my work float in 3D: hover one to read it, drag to spin, scroll to snap them into one screen. |
 | About me | Story, an at-a-glance card for recruiters, three strengths backed by evidence, and measured results drawn as before/after bars. |
 | Experience | Timeline with computed durations and total experience, a career strip since 2021, clients and tech per role. |
-| Projects | A 3D turntable of project screens with filters (all, client, personal), my role, highlights, stack and live links. |
+| Projects | A 3D turntable of project screens with filters (all, client, personal), my role, highlights, stack and live links. Four projects have a case study (problem, what I built, decisions, results) that opens in a dialog and can be linked to directly, e.g. `#case/matching-engine`. |
 | Skills | A 3D keyboard where every keycap is a skill (type a letter to press it), plus a matrix of where each skill was used. |
 | Contact | Email with copy button, phone, LinkedIn, GitHub, resume and an EmailJS form. |
 | Anywhere | Press Ctrl+K (⌘K on Mac) for quick actions: resume, copy email, jump to a section. |
@@ -85,7 +85,7 @@ npm run check     # all three, as CI runs them
 
 Everything written on the site lives in **`src/data/content.ts`**: headline, stats,
 strengths, results, experience (durations are computed from the dates), projects,
-and skills. The resume served
+skills and case studies (`caseStudy` on a project). The resume served
 by the "Resume" buttons is `public/Nirbyoleek-Das-Resume.pdf`.
 
 EmailJS IDs are at the top of `src/components/Contact.tsx`.

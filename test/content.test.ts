@@ -82,3 +82,20 @@ describe("skills", () => {
     expect(core.length).toBeGreaterThan(0);
   });
 });
+
+describe("case studies", () => {
+  it("have a problem, what was built and at least one result", () => {
+    const withCase = projects.filter((p) => p.caseStudy);
+    expect(withCase.length).toBeGreaterThan(0);
+    for (const p of withCase) {
+      const c = p.caseStudy!;
+      expect(c.problem.length).toBeGreaterThan(40);
+      expect(c.built.length).toBeGreaterThan(0);
+      expect(c.results.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("use ids that are safe in a #case/<id> link", () => {
+    for (const p of projects) expect(p.id).toMatch(/^[a-z0-9-]+$/);
+  });
+});

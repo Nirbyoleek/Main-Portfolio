@@ -6,6 +6,7 @@ import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import Marquee from "./components/Marquee";
+import CaseStudy from "./components/CaseStudy";
 import { person, stats } from "./data/content";
 import { CountUp, useMagneticButtons, useRevealOnScroll, useSpotlight } from "./lib/motion";
 
@@ -53,6 +54,7 @@ export default function App() {
         <Skills />
         <Contact />
       </main>
+      <CaseStudy />
     </>
   );
 }
