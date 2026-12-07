@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { skills, skillGroups, fundamentals } from "../data/content";
+import { skills, skillGroups, fundamentals, learning } from "../data/content";
 import { useScene } from "../hooks";
 
 export default function Skills() {
@@ -73,6 +73,9 @@ export default function Skills() {
         </div>
         <p className="fundamentals">
           <strong>Fundamentals:</strong> {fundamentals.join(", ")}.
+        </p>
+        <p className="fundamentals">
+          <strong>Currently learning:</strong> {learning.join(", ")}.
         </p>
       </div>
     </section>

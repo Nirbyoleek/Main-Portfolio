@@ -473,3 +473,9 @@ export const fundamentals: string[] = [
   "Authorisation",
   "OWASP security practices",
 ];
+
+// What I'm studying now; shown under the skills, labelled as learning.
+export const learning: string[] = [
+  "Microservices (service boundaries, API gateways, inter-service calls)",
+  "Databricks (Spark, Delta Lake)",
+];

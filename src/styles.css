@@ -1973,6 +1973,9 @@ main {
 .fundamentals strong {
   color: var(--ink);
 }
+.fundamentals + .fundamentals {
+  margin-top: 8px;
+}
 
 /* Contact ---------------------------------------------------------- */
 .contact {
